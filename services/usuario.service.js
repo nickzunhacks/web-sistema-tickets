@@ -18,7 +18,11 @@ crearUsuario = async(datos) => {
 }
 
 mostrarTodosUsuarios = async() => {
-    return await Usuario.find();
+    try{
+        return await Usuario.find();
+    } catch (err) {
+        throw err.message
+    }
 }
 
 module.exports = {
